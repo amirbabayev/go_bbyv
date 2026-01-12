@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Photoblog</title></head>
+<body>
+    <h1>Photoblog</h1>
+
+    {{if .Msg}}
+        <p style="color:green;">{{.Msg}}</p>
+    {{end}}
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="photo" accept="image/*" required>
+        <button type="submit"> Choose file </button>
+    </form>
+
+    <hr>
+    {{range .Photos}}
+        <img src="{{.URL}}" style="max-width:200px; margin:5px;">
+    {{end}}
+</body>
+</html>
+
