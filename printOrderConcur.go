@@ -13,7 +13,7 @@ func NewFoo() *Foo {
 }
 
 func (f *Foo) First(printFirst func()) {
-	// Do not change this line
+	
 	printFirst()
 
     close(f.firstFinished)
@@ -26,7 +26,7 @@ func (f *Foo) Second(printSecond func()) {
 }
 
 func (f *Foo) Third(printThird func()) {
-	// Do not change this line
+	
     <-f.secondFinished
 	printThird()
     
