@@ -1,0 +1,49 @@
+services:
+  gateway:
+    build: ./gateway
+    volumes:
+      - ./gateway:/app
+    working_dir: /app        
+    command: go run main.go  
+    ports:
+      - "3009:3009"
+    
+    depends_on:
+      - auth
+      - product
+      - orders
+      - payment
+      - notifications
+      - analytics
+
+  auth:
+    build: ./auth
+    ports:
+      - "3001:3001"
+
+  product:
+    build: ./product
+    ports:
+      - "3002:3002"
+
+  orders:          
+    build: ./orders
+    ports:
+      - "3003:3003"
+
+  payment:
+    build: ./payment
+    ports:
+      - "3004:3004"
+
+  notifications:   
+    build: ./notifications
+    ports:
+      - "3005:3005"
+
+  analytics:
+    build: ./analytics
+    ports:
+      - "3006:3006"
+
+      
