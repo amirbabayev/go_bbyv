@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чек-лист продления ВНЖ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .checkbox-custom:checked + div {
+            background-color: #f0fdf4;
+            border-color: #bbf7d0;
+            opacity: 0.7;
+        }
+        .checkbox-custom:checked + div h3 {
+            text-decoration: line-through;
+            color: #065f46;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 pb-12">
+    <div class="max-w-2xl mx-auto mt-8 px-4">
+        <div class="bg-indigo-700 rounded-2xl shadow-2xl overflow-hidden mb-6">
+            <div class="p-6 md:p-8 text-white">
+                <h1 class="text-3xl font-bold mb-2">Продление ВНЖ 🇱🇹</h1>
+                <p class="text-indigo-100 opacity-90">Список документов для студента (Art. 46)</p>
+                
+                <div class="mt-8">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span>Готовность документов</span>
+                        <span id="progressText">0%</span>
+                    </div>
+                    <div class="w-full bg-indigo-900/40 rounded-full h-3">
+                        <div id="progressBar" class="bg-white h-3 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="checklist" class="space-y-3">
+            <!-- Пункты будут добавлены через JS -->
+        </div>
+
+        <div class="mt-8 p-6 bg-white rounded-xl border border-slate-200 shadow-sm flex items-start gap-4">
+            <div class="bg-indigo-100 p-2 rounded-lg text-indigo-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <div>
+                <h4 class="font-semibold text-slate-800">Полезный совет</h4>
+                <p class="text-sm text-slate-500 leading-relaxed mt-1">
+                    Бро, не забудь, что все документы не на литовском или английском (например, старые справки) должны быть переведены и заверены. И подавайся минимум за 2-3 месяца до конца текущего ВНЖ!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const documents = [
+            { id: 'app', title: "Заявление в MIGRIS", sub: "An application for replacing a temporary permit", desc: "Заполняется онлайн на сайте миграции." },
+            { id: 'pass', title: "Загранпаспорт", sub: "A valid travel document (passport)", desc: "Оригинал + скан всех страниц с отметками." },
+            { id: 'card', title: "Текущий ВНЖ", sub: "A temporary residence permit", desc: "Твой пластик, который скоро истечет." },
+            { id: 'photo', title: "Фото (в миграции)", sub: "One photograph", desc: "Обычно делают на месте при подаче оригиналов." },
+            { id: 'med', title: "Посредническое письмо", sub: "Mediation document (Mediatorius)", desc: "Запроси номер в международном отделе ВУЗа." },
+            { id: 'study', title: "Справка об обучении", sub: "Documents confirming studies", desc: "Подтверждение, что ты всё еще грызешь гранит науки." },
+            { id: 'money', title: "Выписка из банка", sub: "Enough funds", desc: "Около 4000-5000€ на счету (уточняй актуальную сумму)." },
+            { id: 'home', title: "Декларация места жительства", sub: "Accommodation document", desc: "Договор или согласие владельца жилья." },
+            { id: 'trips', title: "Список выездов", sub: "List of trips and stays", desc: "Вспомни все поездки за пределы Шенгена за последние годы." },
+            { id: 'insur', title: "Страховка", sub: "Health insurance", desc: "Минимум на 30 000€ покрытия." },
+            { id: 'fee', title: "Квитанция об оплате", sub: "State fee", desc: "160€ за обычное или 320€ за срочное (цены могут меняться)." }
+        ];
+
+        const checklistContainer = document.getElementById('checklist');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checkbox-custom');
+            const checked = Array.from(checkboxes).filter(c => c.checked).length;
+            const percent = Math.round((checked / checkboxes.length) * 100);
+            
+            progressBar.style.width = percent + '%';
+            progressText.innerText = percent + '%';
+
+            // Сохраняем состояние
+            const state = {};
+            checkboxes.forEach(c => state[c.id] = c.checked);
+            localStorage.setItem('trp_checklist_state', JSON.stringify(state));
+        }
+
+        function init() {
+            const savedState = JSON.parse(localStorage.getItem('trp_checklist_state') || '{}');
+
+            documents.forEach(doc => {
+                const item = document.createElement('label');
+                item.className = 'block cursor-pointer group';
+                
+                const isChecked = savedState[doc.id] ? 'checked' : '';
+
+                item.innerHTML = `
+                    <input type="checkbox" id="${doc.id}" class="hidden checkbox-custom" ${isChecked} onchange="updateProgress()">
+                    <div class="flex items-start p-4 bg-white border border-slate-200 rounded-xl transition-all group-hover:border-indigo-300 shadow-sm">
+                        <div class="mt-1 mr-4">
+                            <div class="w-6 h-6 border-2 border-slate-300 rounded-full flex items-center justify-center bg-white transition-colors">
+                                <svg class="w-4 h-4 text-emerald-500 hidden check-icon" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 transition-all">${doc.title}</h3>
+                            <p class="text-[10px] uppercase tracking-wider text-slate-400 font-mono mt-0.5">${doc.sub}</p>
+                            <p class="text-sm text-slate-500 mt-1">${doc.desc}</p>
+                        </div>
+                    </div>
+                `;
+                checklistContainer.appendChild(item);
+            });
+
+            // Добавляем стили для иконки галочки через CSS инъекцию, чтобы работало с Tailwind
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .checkbox-custom:checked + div .check-icon { display: block; }
+                .checkbox-custom:checked + div .w-6 { border-color: #10b981; background-color: #ecfdf5; }
+            `;
+            document.head.appendChild(style);
+
+            updateProgress();
+        }
+
+        init();
+    </script>
+</body>
+</html>

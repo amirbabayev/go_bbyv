@@ -1,0 +1,14 @@
+# Binaries Go
+main
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Local variables 
+.env
+
+# logs and cache docker 
+.DS_Store
+*.log

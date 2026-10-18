@@ -39,3 +39,22 @@ query_attributes Sets string parameters (name1 value1 name2 value2 ...) for the 
 ssl_session_data_print Serializes the current SSL session data to stdout or file
 
 For server side help, type 'help contents'
+
+## Github Hints 
+
+git add . (Собрать все изменения в кучу)
+
+git commit -m "что я сделал" (Запаковать их и подписать, например: "добавил кнопку входа")
+
+git push (Отправить эту пачку на сервер)
+
+git push -f origin main (зафорсить код пушнуть в git)
+
+Ngrok funcs:
+installing upgrading -- brew install ngrok/ngrok/ngrok
+launching the tunnel for XXX tunnels -- ngrok http "XXX (server)"
+
+nginx:alpine это самый популярный в мире крошечный и шустрый веб-сервер для контейнеров.
+kubectl run test-pod --image=mkbbyv007/k8s-demo:v2 --image-pull-policy=Always --port=80
+kubectl port-forward test-nginx 7788:80 to relaunch the port that run by kubectl (7788 is port here)
+lsof -ti:7788 | xargs kill -9 to terminate the port that run by kubectl (7788 is port here)
