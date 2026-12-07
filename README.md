@@ -36,4 +36,6 @@ A centralized engineering repository containing hands-on labs, infrastructure-as
 
 ---
 
+* **[IronFuel Nutritions: Inventory Management System (C++ / CMake)](https://github.com/amirbabayev/cpp-coursework-inventory)** — University OOP coursework demonstrating multi-level inheritance, polymorphism, and modular CMake build architecture.
+
 *Maintained by [Amir Babayev](https://github.com/amirbabayev).*
