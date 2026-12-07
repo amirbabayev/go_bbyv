@@ -8,6 +8,12 @@ DecToBin(int a) -- that returns the binary representation of an integer.
 long long sum = 0;      // to hold total sum safely
 mysql password: bbyvdf2007
 
+tar -cvf archive.tar /path/to/directory - 
+Creating Archives (Packing) Uncompressed Archive: Bundles files but does not compress them.
+
+tar -czf backupName.tar originalName   (solely tar is used for creating backup scripts)
+
+
 List of all MySQL commands:
 Note that all text commands must be first on line and end with ';'
 ?         (\?) Synonym for `help'.
@@ -58,3 +64,4 @@ nginx:alpine это самый популярный в мире крошечны
 kubectl run test-pod --image=mkbbyv007/k8s-demo:v2 --image-pull-policy=Always --port=80
 kubectl port-forward test-nginx 7788:80 to relaunch the port that run by kubectl (7788 is port here)
 lsof -ti:7788 | xargs kill -9 to terminate the port that run by kubectl (7788 is port here)
+kubectl delete -f "deployment-...-..."   (killing the deployments) / kubectl delete deployment --all
